@@ -1,5 +1,9 @@
 ## TEMA
-### indrodução
+### Indrodução
+Desenvolvemos uma plataforma que automatiza a gestão de despesas, eliminando a necessidade de registros manuais. Com integração ao Open Finance, captura de boletos via SMS e WhatsApp, e leitura de QR Codes, o sistema identifica e organiza as contas automaticamente. Além disso, realiza rateio automático de despesas compartilhadas e envia notificações inteligentes para evitar esquecimentos.
+
+Nosso objetivo é simplificar a vida financeira dos usuários, oferecendo uma solução integrada e eficiente para gerenciar contas com praticidade e segurança.
+
 ## GRUPO
 **Hao Yue Zheng - RA: 10408948**
 
