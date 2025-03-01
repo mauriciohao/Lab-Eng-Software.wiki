@@ -7,4 +7,4 @@ https://miro.com/welcomeonboard/Sk0rWHZtMEttZ3h4YjA1dExnR1V4YXNpa3dDMVpHMzRrNStj
 2. Vídeo Explicativo
 Assista ao vídeo explicativo do tema, que detalha o processo e os conceitos principais:
 
-[Link para o Vídeo Explicativo](https://youtube.com/seu-video-explicativo)
+https://www.powtoon.com/s/fynKgc2WAZV/1/m/s
