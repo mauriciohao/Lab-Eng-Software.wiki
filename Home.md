@@ -5,9 +5,9 @@ Desenvolvemos uma plataforma que automatiza a gestão de despesas, eliminando a 
 Nosso objetivo é simplificar a vida financeira dos usuários, oferecendo uma solução integrada e eficiente para gerenciar contas com praticidade e segurança.
 
 ## GRUPO
-**Hao Yue Zheng - RA: 10408948**
-
 **Minicurrículo**
+
+**Hao Yue Zheng - RA: 10408948**
 
 Meu nome é Hao Yue Zheng,  atualmente sou um estudante universitário de Ciência da Computação, tendo concluído sexto semestres de estudo. Durante meu aprendizado, acumulei conhecimento básico em várias linguagens de programação, incluindo Python, C e Java. Além disso, domino habilidades técnicas como operação de computadores e uso de softwares de escritório, como Excel.
 
