@@ -15,5 +15,12 @@ Em termos de idiomas, sou fluente em Chinês e Português. Mantenho sempre a pai
 
 Como um estudante apaixonado por Ciência da Computação, estou ansioso para aplicar meu conhecimento técnico e habilidades em projetos práticos para aprimorar minhas capacidades através da prática. Acredito que minha formação técnica e minha capacidade de aprender rapidamente me permitem adaptar-me rapidamente a novos ambientes e contribuir para o meu trabalho e pesquisas futuras.
 
+**Samuel Zheng - RA: 10395781**
+
+Meu nome é Samuel Zheng e sou estudante de Ciência da Computação, atualmente no sexto semestre da graduação. Desde o início da minha jornada acadêmica, desenvolvi conhecimentos em diversas linguagens de programação, como Python, C e Java, além de aprimorar minhas habilidades no uso de ferramentas como Excel e na operação de computadores.
+Atualmente, atuo como estagiário na área de suporte técnico em CFTV, função que desempenho há quase um ano. Nesse período, adquiri experiência na resolução de problemas técnicos, configuração de sistemas e atendimento a clientes, fortalecendo minha capacidade de análise e solução de desafios práticos.
+Fluente em Chinês e Português, tenho facilidade em me comunicar em diferentes ambientes e trabalhar em equipe. Sou apaixonado por tecnologia e aprendizado contínuo, sempre buscando aprimorar minhas habilidades e enfrentar novos desafios.
+Meu objetivo é aplicar e expandir meus conhecimentos por meio de experiências práticas, contribuindo de forma significativa para projetos e equipes. Com minha capacidade de adaptação e aprendizado rápido, estou preparado para encarar desafios técnicos e evoluir constantemente na minha carreira.
+
 
 
