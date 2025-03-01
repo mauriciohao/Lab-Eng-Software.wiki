@@ -24,5 +24,11 @@ Fluente em Chinês e Português, tenho facilidade em me comunicar em diferentes 
 
 Meu objetivo é aplicar e expandir meus conhecimentos por meio de experiências práticas, contribuindo de forma significativa para projetos e equipes. Com minha capacidade de adaptação e aprendizado rápido, estou preparado para encarar desafios técnicos e evoluir constantemente na minha carreira.
 
+**Tiago Caspirro Cardoso - RA: 10290562**
+
+
+Sou Tiago Cardoso, um desenvolvedor web full stack com ampla experiência em Node.js, Python e TypeScript, especializado na construção de aplicações robustas e escaláveis. Tenho expertise tanto no back-end, onde domino arquiteturas baseadas em API RESTful, microservices e integração com bancos de dados, quanto no front-end, garantindo interfaces modernas e eficientes. No armazenamento de dados, possuo grande conhecimento em MongoDB e MySQL, estruturando bancos de dados performáticos e otimizados para diferentes necessidades de negócios.
+
+Além do desenvolvimento, me destaco na infraestrutura de servidores na nuvem, garantindo disponibilidade, segurança e otimização das aplicações. Tenho experiência em deploys automatizados, configuração de servidores e gerenciamento de ambientes escaláveis, além de domínio sobre tecnologias como Docker, Kubernetes e serviços de nuvem (AWS, Azure, Google Cloud). Estou sempre atualizado com as melhores práticas do mercado e tenho um perfil proativo e analítico, atuando desde a concepção do projeto até a manutenção e otimização contínua do sistema.
 
 
