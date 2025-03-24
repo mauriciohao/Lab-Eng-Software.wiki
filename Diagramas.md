@@ -1,13 +1,14 @@
 # Diagrama de Casos de Uso
-![casodeuso](https://github.com/user-attachments/assets/81113f81-32c6-4847-90c4-5dc516a422e7)
+![image](https://github.com/user-attachments/assets/642c2703-caa6-4b5d-909a-2e99670938b8)
 
 # Diagrama de Classes de Dominio
-![classesdedominio](https://github.com/user-attachments/assets/4825e5ad-a0e7-4766-8df2-f453b7029a08)
+![image](https://github.com/user-attachments/assets/54aa8931-8107-4998-acb2-4e939464d2db)
 
 # Diagrama de Estados
-![diagrama estado](https://github.com/user-attachments/assets/ceb41099-f570-4cca-b778-7cd53aac4bfb)
+![image](https://github.com/user-attachments/assets/12bf2203-2062-438e-ae56-5f1e4e59dc90)
 
 # Diagrama de Sequencia
+![image](https://github.com/user-attachments/assets/acf4e297-894c-4066-9f60-e419e4c05355)
 
 # Diagrama de Comunicação
 
