@@ -17,5 +17,7 @@
 # Diagrama de Pacotes
 
 # Diagrama de Componentes
+![image](https://github.com/user-attachments/assets/149d5679-bc1a-4aa9-8134-4afb7617d743)
 
 # Diagrama de Deployment
+![image](https://github.com/user-attachments/assets/735b21dd-8a47-4516-be27-8b21e0f43f0e)
