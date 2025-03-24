@@ -11,8 +11,10 @@
 ![image](https://github.com/user-attachments/assets/acf4e297-894c-4066-9f60-e419e4c05355)
 
 # Diagrama de Comunicação
+![image](https://github.com/user-attachments/assets/7ab4dcb7-5bfc-4a36-8fe0-3a469c27c060)
 
 # Diagrama de Atividades
+![image](https://github.com/user-attachments/assets/ea8426c3-3271-496e-9c7d-b730df4e1f62)
 
 # Diagrama de Pacotes
 
