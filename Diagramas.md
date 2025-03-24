@@ -19,7 +19,7 @@ https://docs.google.com/document/d/1iroL2DnelmRfF3i3lprEh519RnHYtLUCt_ZJdqOyboI/
 ![image](https://github.com/user-attachments/assets/ea8426c3-3271-496e-9c7d-b730df4e1f62)
 
 # Diagrama de Pacotes
-![image](https://github.com/user-attachments/assets/c4f78dca-c0cc-4b97-b842-1fb3972d1b05)
+![image](https://github.com/user-attachments/assets/54f49fbd-e43d-4873-8124-675d28659474)
 
 # Diagrama de Componentes
 ![image](https://github.com/user-attachments/assets/149d5679-bc1a-4aa9-8134-4afb7617d743)
