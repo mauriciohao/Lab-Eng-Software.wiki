@@ -7,6 +7,10 @@ Nosso objetivo é simplificar a vida financeira dos usuários, oferecendo uma so
 ## GRUPO
 **Minicurrículo**
 
+**Gabriel Ito - RA: 10427610**
+
+Atualmente estudante de graduação em ciência da computação, possuo conhecimento em linguagens de programação como C, C++, Java e Python. Busco novos conhecimentos e experiências na computação com o objetivo de ampliar a compreensão da área como um todo e aprimorar projetos pessoais. 
+
 **Hao Yue Zheng - RA: 10408948**
 
 Meu nome é Hao Yue Zheng,  atualmente sou um estudante universitário de Ciência da Computação, tendo concluído sexto semestres de estudo. Durante meu aprendizado, acumulei conhecimento básico em várias linguagens de programação, incluindo Python, C e Java. Além disso, domino habilidades técnicas como operação de computadores e uso de softwares de escritório, como Excel.
