@@ -1,3 +1,5 @@
+link de Diagrama 
+https://docs.google.com/document/d/1iroL2DnelmRfF3i3lprEh519RnHYtLUCt_ZJdqOyboI/edit?usp=sharing 
 # Diagrama de Casos de Uso
 ![image](https://github.com/user-attachments/assets/642c2703-caa6-4b5d-909a-2e99670938b8)
 
