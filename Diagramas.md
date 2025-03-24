@@ -1,5 +1,6 @@
-link de Diagrama 
-https://docs.google.com/document/d/1iroL2DnelmRfF3i3lprEh519RnHYtLUCt_ZJdqOyboI/edit?usp=sharing 
+Cenários de negócio + Estórias de usuário
+[Cenários de negócio + estórias de usuário.pdf](https://github.com/user-attachments/files/19438398/Cenarios.de.negocio.%2B.estorias.de.usuario.pdf)
+
 # Diagrama de Casos de Uso
 ![image](https://github.com/user-attachments/assets/642c2703-caa6-4b5d-909a-2e99670938b8)
 
