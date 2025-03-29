@@ -1,5 +1,5 @@
 # **Diagrama de Casos de Uso**
-
+![image](https://github.com/user-attachments/assets/0b40ffac-c4f9-4ba2-bf1a-5d196c3db7c4)
 
 **UC01 - Criar um Grupo**   
 **Ator Principal:** Pagador  
@@ -57,9 +57,23 @@ b. Clica "Remover"
 c. Notifica sobre cancelamento  
   
 **Cenários Alternativos:**  
-* CA1 -Tenta remover despesa quitada → Sistema exibe: "Despesas pagas não podem ser removidas"
+* CA1 -Tenta remover despesa quitada → Sistema exibe: "Despesas pagas não podem ser removidas"   
 ---
-UC04 - Notificações
+**UC04 - Notificações**   
+**Ator Principal:** Sistema    
+**Atores Secundários:** Membro/Pagador    
+**Resumo:** Sistema automatizado de alertas para manter todos os membros informados sobre atividades financeiras do grupo, prazos e atualizações de status.    
+**Pré-condições:**    
+✔ Despesa registrada ou ação relevante no sistema   
+✔ Membros com notificações ativadas           
+**Pós-condições:** Status de "lida/não lida" atualizado        
+**Cenário Principal:**     
+* Disparo Automático - Sistema identifica evento notificável: Nova despesa criada,Pagamento registrado (total ou parcial),Aproximação de vencimento.   
+* Entrega Multicanal - Envia via: Notificação push no app (prioritário),E-mail (cópia de segurança),SMS (apenas para vencimentos críticos).  
+ 
+**Cenários Alternativos:**  
+*CA1: Notificação não lida → Sistema reenvia após 24h.    
+     
 ---
 **UC05 - Pagamento de Despesa**   
 **Ator Principal:** Membro/Pagador   
@@ -130,6 +144,9 @@ b. Sistema:
  
 **Cenários Alternativos:**   
 CA1: Nenhuma despesa registrada → Sistema sugere criar a primeira.
+
+# Estórias do Usuário
+https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/edit?usp=sharing
 
 # Diagrama de Classes de Dominio
 ![image](https://github.com/user-attachments/assets/54aa8931-8107-4998-acb2-4e939464d2db)
