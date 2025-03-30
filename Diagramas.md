@@ -158,7 +158,23 @@ https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/
 
 
 # Diagrama de Sequencia
-![image](https://github.com/user-attachments/assets/acf4e297-894c-4066-9f60-e419e4c05355)
+O pagador inicia a criação do grupo → sistema valida e registra no banco de dados → gera código de convite.  
+![image](https://github.com/user-attachments/assets/8c1d7019-5a3a-4ad0-afac-a74e68dc7ea4)        
+
+Membro usa código válido → sistema vincula ao grupo → notifica o pagador.      
+![image](https://github.com/user-attachments/assets/232a5563-2210-4533-9d62-38873f287f1d)     
+
+Pagador/membro adiciona despesa → sistema divide valores → notifica todos.     
+![image](https://github.com/user-attachments/assets/023a8dd2-75a8-4d82-a522-df4100124150)    
+
+Sistema envia alertas multicanal (app/e-mail) → membros interagem.   
+![image](https://github.com/user-attachments/assets/4490f2fc-ace6-4a6b-8c01-5e5b018f8982)       
+
+Membro quita débito → sistema atualiza status → avisa pagador.     
+![image](https://github.com/user-attachments/assets/235ecbeb-ae08-4de1-bafd-5c013045fc73)     
+
+Usuário aplicar filtros → sistema consulta BD → exibe relatório personalizado.     
+![image](https://github.com/user-attachments/assets/3d1b1fd7-a595-480a-a1b5-4cb102217810)   
 
 # Diagrama de Comunicação
 ![image](https://github.com/user-attachments/assets/a7c589c3-f89d-4b10-8b53-0245db3f12a8)
