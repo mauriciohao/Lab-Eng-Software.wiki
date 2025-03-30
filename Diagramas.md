@@ -152,7 +152,10 @@ https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/
 ![image](https://github.com/user-attachments/assets/54aa8931-8107-4998-acb2-4e939464d2db)
 
 # Diagrama de Estados
-![image](https://github.com/user-attachments/assets/12bf2203-2062-438e-ae56-5f1e4e59dc90)
+![image](https://github.com/user-attachments/assets/45bfc8e8-df03-4e1f-99fd-e0043e2b81c1)
+
+![image](https://github.com/user-attachments/assets/c8431f20-eaf1-4ef8-96fd-cc14550a266c)
+
 
 # Diagrama de Sequencia
 ![image](https://github.com/user-attachments/assets/acf4e297-894c-4066-9f60-e419e4c05355)
