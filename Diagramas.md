@@ -158,7 +158,7 @@ https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/
 ![image](https://github.com/user-attachments/assets/acf4e297-894c-4066-9f60-e419e4c05355)
 
 # Diagrama de Comunicação
-![image](https://github.com/user-attachments/assets/7ab4dcb7-5bfc-4a36-8fe0-3a469c27c060)
+![image](https://github.com/user-attachments/assets/a7c589c3-f89d-4b10-8b53-0245db3f12a8)
 
 # Diagrama de Atividades
 ![image](https://github.com/user-attachments/assets/ea8426c3-3271-496e-9c7d-b730df4e1f62)
