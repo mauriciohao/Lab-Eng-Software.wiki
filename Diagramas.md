@@ -14,7 +14,7 @@
 1. Membros recebem convite e aceitam para entrar no grupo.
 1. Criador pode remover membros a qualquer momento.       
                 
-**Cenários Alternativos:**
+**Cenários Alternativos:**   
 Se um membro recusar o convite, o sistema remove-o da lista pendente.    
 
 ---       
