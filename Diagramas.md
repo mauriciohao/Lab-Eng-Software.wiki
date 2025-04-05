@@ -1,149 +1,137 @@
 # **Diagrama de Casos de Uso**
-![image](https://github.com/user-attachments/assets/0b40ffac-c4f9-4ba2-bf1a-5d196c3db7c4)
+![image](https://github.com/user-attachments/assets/7630c7d3-0fc7-4237-bf1b-88a94323934f)    
 
-**UC01 - Criar um Grupo**   
-**Ator Principal:** Pagador  
-**Atores Secundários:** Sistema/Membro  
-**Resumo:** O pagador cria um novo grupo, gerencia membros (convidar/remover) e pode dissolver o grupo.   
-**Pré-condições:** Usuário autenticado como pagador.   
-**Pós-condições:** Grupo criado com pagador como administrador.      
-**Cenário Principal:**        
-1. Pagador seleciona "Criar Grupo".
-1. Insere nome do grupo e configurações iniciais.
-1. Sistema cria grupo e gera código de convite.
-1. Pagador convida membros via link/código.                 
 
-**Cenários Alternativos:** 
-* CA1: Código de convite expirado → Sistema gera novo código.
-* CA2: Dissolver grupo → Todos os membros são removidos e despesas arquivadas.
----
-**UC02 - Entrar em um Grupo**     
-**Ator Principal:** Membro  
-**Atores Secundários:** Sistema/Membro  
-**Resumo:** Membro entra em grupo existente usando código de convite.  
-**Pré-condições:** Possuir código de convite válido.    
-**Pós-condições:** Entra no um grupo.        
-**Cenário Principal:**        
-1. Membro insere código de convite.
-1. Sistema valida código e adiciona usuário ao grupo.
-1. Pagador é notificado sobre novo membro.
-
-**Cenários Alternativos:** 
-* CA1: Código inválido → Sistema sugere solicitar novo convite.
----
-**UC03 - Adicionar/Remover Despesa**    
-**Ator Principal:** Pagador\Membro    
-**Atores Secundários:** Sistema  
-**Resumo:** Registrar nova despesa compartilhada ou remover despesa pendente, com divisão automática de custos entre membros.    
-**Pré-condições:**   
-✔ Usuário autenticado  
-✔ Pertencer a um grupo ativo   
-**Pós-condições:**    
-➔ Despesa registrada no sistema com divisão proporcional  
-➔ Notificação enviada aos membros    
-**Cenário Principal:**  
-**1. Adicionar Despesa:**    
-a. Pagador ou membro seleciona "Nova Despesa"    
-b. Insere: Valor,Descrição,Data de vencimento    
-c. Sistema:  
-* i. Divide valor igualmente entre membros  
-* ii. Gera débitos individuais   
-* iii. Atualiza saldos   
-
-d. Notifica todos os membros   
-**2. Remover Despesa (apenas pagador):**  
-a. Pagador seleciona despesa pendente  
-b. Clica "Remover"  
-c. Notifica sobre cancelamento  
-  
-**Cenários Alternativos:**  
-* CA1 -Tenta remover despesa quitada → Sistema exibe: "Despesas pagas não podem ser removidas"   
----
-**UC04 - Notificações**   
-**Ator Principal:** Sistema    
-**Atores Secundários:** Membro/Pagador    
-**Resumo:** Sistema automatizado de alertas para manter todos os membros informados sobre atividades financeiras do grupo, prazos e atualizações de status.    
-**Pré-condições:**    
-✔ Despesa registrada ou ação relevante no sistema   
-✔ Membros com notificações ativadas           
-**Pós-condições:** Status de "lida/não lida" atualizado        
+**UC01 - Gerenciar Grupo**     
+**Ator Principal:** Criador do Grupo    
+**Atores Secundários:** Membro (para aceitar convite)    
+**Resumo:** Criar grupo, convidar/remover membros e gerenciar participações.   
+**Pré-condições:** Criador autenticado.   
+**Pós-condições:** Grupo atualizado e membros notificados(UC08).     
 **Cenário Principal:**     
-* Disparo Automático - Sistema identifica evento notificável: Nova despesa criada,Pagamento registrado (total ou parcial),Aproximação de vencimento.   
-* Entrega Multicanal - Envia via: Notificação push no app (prioritário),E-mail (cópia de segurança),SMS (apenas para vencimentos críticos).  
- 
-**Cenários Alternativos:**  
-*CA1: Notificação não lida → Sistema reenvia após 24h.    
-     
----
-**UC05 - Pagamento de Despesa**   
-**Ator Principal:** Membro/Pagador   
-**Atores Secundários:** Sistema   
-**Resumo:** Processo flexível para quitação de despesas, permitindo tanto o pagamento integral pelo pagador quanto pagamentos individuais diretos pelos membros.   
-**Pré-condições:**    
-✔ Despesa registrada no sistema    
-✔ Saldo pendente calculado         
-**Pós-condições:**   
-➔ Status da despesa atualizado      
-➔ Histórico de pagamentos registrado      
-➔ Notificações enviadas conforme necessário      
-**Cenário Principal:**   
-**Opção 1:** Pagamento Integral pelo Pagador  
-    a. Pagador seleciona despesa      
-    b. Escolhe "Pagar Integralmente"        
-    c. Sistema:         
-  * i. Registra pagamento completo  
-*   ii. Atualiza status para "Pago pelo Administrador"    
-*   iii. Gera débitos individuais para reembolso    
+1. Criador seleciona "Criar Grupo" e define nome/regras.
+1. Convida membros via link ou e-mail.
+1. Membros recebem convite e aceitam para entrar no grupo.
+1. Criador pode remover membros a qualquer momento.       
+                
+**Cenários Alternativos:**
+Se um membro recusar o convite, o sistema remove-o da lista pendente.    
 
-d. Notifica membros sobre valores a reembolsar     
+---       
+**UC02 - Lançar Despesa**   
+**Ator Principal:** Membro    
+**Atores Secundários:** Criador    
+**Resumo:** Adicionar, editar, visualizar ou cancelar despesas com prazo de até 30 dias.    
+**Pré-condições:** Membro autenticado e no grupo ativo(UC01).    
+**Pós-condições:** Despesa registrada e notificações enviadas(UC08).    
+**Cenário Principal:**    
+1. Membro seleciona "Adicionar Despesa".
+1. Preenche valor, descrição, categoria e prazo de vencimento (máximo 30 dias).
+1. Sistema valida e registra a despesa.
+1. Membros podem visualizar, editar (antes do vencimento) ou cancelar a despesa.     
+               
+**Cenários Alternativos:**     
+Se o prazo ultrapassar 30 dias, o sistema rejeita a despesa. 
   
-**Opção 2:** Pagamento Direto por Membros   
-a. Membro seleciona despesa   
-b. Escolhe "Pagar Minha Parte"   
-c. Sistema:   
-* i. Registra pagamento parcial  
-* ii. Atualiza saldo individual   
-* iii. Verifica se todos pagaram（- Se completo: marca despesa como "Quitada")   
-   
-d. Notifica pagador sobre status atualizado       
-
-**Cenários Alternativos:**  
-* CA1: Atraso no pagamento → Sistema gera lembrente automático.
-* CA2: Pagamento Parcial Incorreto → Sistema notifica e pedir correção de valor
----
-**UC06 - Visualizar Despesas**  
-**Ator Principal:** Membro/Pagador   
-**Atores Secundários:** Sistema  
-**Resumo:** Consulta detalhada de despesas compartilhadas com filtros avançados e geração de relatórios.  
-**Pré-condições:**  
-✔ Usuário autenticado   
-✔ Pertencer a pelo menos um grupo  
-**Pós-condições:**   
-➔ Dados exibidos conforme filtros   
-➔ Relatórios disponíveis para download     
-**Cenário Principal:**      
-**1. Acesso ao Histórico**  
-a. Usuário seleciona "Visualizar Despesas"  
-b. Sistema exibe:  
-* Lista cronológica  
-* Resumo por categoria  
-* Saldos individuais  
-
-**2. Filtragem Avançada**  
-a. Usuário aplica filtros:  
-* Período (ex: último mês)  
-* Categoria (ex: Aluguel)  
-* Status (ex: Pendentes)  
-b. Sistema atualiza visualização em tempo real    
-
-**3. Geração de Relatórios**    
-a. Usuário seleciona "Gerar Relatório"    
-b. Sistema:  
-* i. Oferece formatos (PDF, CSV)  
-* ii. Inclui:  Detalhes das transações,Gráficos de distribuição,Comparativo temporal   
+--- 
+**UC03 - Criar Rateio**   
+**Ator Principal:** Criador   
+**Atores Secundários:** Membro/Sistema (para cálculos automáticos).    
+**Resumo:** Definir prazo de vencimento e iniciar cálculo automático de rateio até a data limite.    
+**Pré-condições:** Despesas lançadas e prazo definido(UC02).    
+**Pós-condições:** Rateio em andamento com contagem regressiva.    
+**Cenário Principal:**     
+1. Criador seleciona "Criar Rateio" após adicionar despesas.
+1. Sistema inicia cálculo progressivo das dívidas.
+1. Rateio é fechado automaticamente no prazo definido.  
+                
+**Cenários Alternativos:**    
+Se nenhuma despesa for adicionada, o sistema bloqueia a criação do rateio.  
  
+---
+**UC04 - Gerar Pagamento**   
+**Ator Principal:** Membro    
+**Atores Secundários:** Sistema (para divisão de custos)    
+**Resumo:** Opções de pagamento total ou dividido entre membros.    
+**Pré-condições:** Rateio criado(UC03).    
+**Pós-condições:** Cobranças geradas e notificadas(UC08).       
+**Cenário Principal:**   
+    
+**Opção 1** (Pagamento Total por um Membro):
+1. Um membro paga o valor total da despesa.
+1. Sistema gera cobranças individuais para os demais membros.   
+
+**Opção 2** (Pagamento Dividido):   
+1. Sistema divide o valor igualmente entre todos.   
+1. Cada membro recebe uma cobrança individual.
+1. Após todos pagarem, o sistema confimar, notifcar membro(criador de pagamento) fazer pagamento total.
+                   
+**Cenários Alternativos:**  
+Se um membro não pagar, o sistema reenvia notificações.   
+
+---
+**UC05 - Fechar Rateio**   
+**Ator Principal:** Criador ou Sistema (automático)   
+**Atores Secundários:** Nenhum   
+**Resumo:** Encerrar rateio no prazo definido ou manualmente antes.    
+**Pré-condições:** Rateio em andamento.   
+**Pós-condições:** Dívidas calculadas e cobranças finalizadas(UC06).   
+**Cenário Principal:**    
+**Automático:**   
+No prazo de vencimento, o sistema calcula as dívidas finais e bloqueia alterações.   
+**Manual:**   
+Criador seleciona "Fechar Rateio Antecipadamente".     
+Sistema valida e executa o cálculo imediato.                         
+**Cenários Alternativos:**  
+Se o criador cancelar o rateio, todas as dívidas são revertidas e fazer reembolso(UC07).  
+    
+---
+**UC06 - Pagar Despesa (Total/Parcial)**    
+**Ator Principal:** Membro   
+**Atores Secundários:** Sistema (para confirmação)   
+**Resumo:** Podem quitar sua parte da despesa, ou o criador pode pagar o total.    
+**Pré-condições:** Cobrança gerada e pendente(UC04).   
+**Pós-condições:** Status atualizado(UC05) e notificação enviada(UC06).   
+**Cenário Principal:**      
+1. Membro seleciona “Pagar”.   
+1. Escolhe entre pagamento individual(pagar parte dividar) ou total(total de despesa).   
+1. Sistema registra pagamento.   
+1. Atualiza status da dívida.   
+               
+**Cenários Alternativos:**  
+Se o pagamento falhar, o membro pode tentar novamente.   
+ 
+--- 
+**UC07 - Solicitar Reembolso**     
+**Ator Principal:** Membro  
+**Atores Secundários:** Sistema (para validação)    
+**Resumo:** Solicitar reembolso em caso de pagamento incorreto ou cancelamento de rateio.   
+**Pré-condições:** Pagamento registrado e rateio cancelado/erro detectado.    
+**Pós-condições:** Reembolso processado e notificado(UC08).  
+**Cenário Principal:**        
+1. Membro seleciona "Solicitar Reembolso".
+1. Sistema verifica o histórico de pagamentos.
+1. Se válido, o reembolso é processado automaticamente.
+             
 **Cenários Alternativos:**   
-CA1: Nenhuma despesa registrada → Sistema sugere criar a primeira.
+Se o rateio estiver ativo, o sistema bloqueia a solicitação.   
+
+---
+**UC08 - Enviar Notificação Automática**   
+**Ator Principal:** Sistema     
+**Atores Secundários:** Nenhum   
+**Resumo:**  Notificar membros sobre eventos críticos (ex: vencimentos, pagamentos, reembolsos).  
+**Pré-condições:**  Evento relevante detectado (ex: nova despesa, pagamento confirmado).  
+**Pós-condições:** Notificação entregue aos membros.  
+**Cenário Principal:**  
+1. Sistema detecta um evento (ex: prazo de vencimento próximo).
+1. Gera mensagem personalizada (ex: "Sua parte de R$ 100 vence em 2 dias").
+1. Envia notificação por e-mail, SMS ou aplicativo.      
+             
+**Cenários Alternativos:**   
+Se o membro desativar notificações, o sistema registra a preferência.  
+
+---
 
 # Estórias do Usuário
 https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/edit?usp=sharing
@@ -190,3 +178,5 @@ Usuário aplicar filtros → sistema consulta BD → exibe relatório personaliz
 
 # Diagrama de Deployment
 ![image](https://github.com/user-attachments/assets/735b21dd-8a47-4516-be27-8b21e0f43f0e)
+
+
