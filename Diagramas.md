@@ -164,7 +164,8 @@ Membro quita débito → sistema atualiza status → avisa pagador.
 Usuário aplicar filtros → sistema consulta BD → exibe relatório personalizado.     
 ![image](https://github.com/user-attachments/assets/3d1b1fd7-a595-480a-a1b5-4cb102217810)   
 
-# Diagrama de Comunicação
+# Diagrama de Comunicação  
+O diagrama representa o processo completo de lançamento de despesa, desde a autenticação até o envio de notificações aos membros — exatamente como descrito no UC02 - Lançar Despesa.   
 ![image](https://github.com/user-attachments/assets/a7c589c3-f89d-4b10-8b53-0245db3f12a8)
 
 # Diagrama de Atividades
