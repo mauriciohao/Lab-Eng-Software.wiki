@@ -311,3 +311,85 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
   > * Módulos:  
   >   * Pagamento  
   >     * API de serviços financeiros externos  
+# 🧠 Arquitetura da Aplicação
+
+Este repositório descreve a arquitetura de uma aplicação web moderna, escalável e baseada em microsserviços. O sistema é composto por múltiplas camadas que se comunicam entre si via APIs e protocolos seguros.
+
+## 📐 Visão Geral da Arquitetura
+
+A arquitetura está dividida em seis camadas principais:
+
+* **1. Cliente**  
+  > * Responsável por: Interface de acesso do usuário  
+  > * Módulos:  
+  >   * Frontend  
+  >     * Mobile  
+  >     * Web via HTTPS  
+  >   * Comunicação  
+  >     * Protocolo HTTP  
+
+* **2. Balanceador de Carga**  
+  > * Responsável por: Distribuir requisições entre servidores  
+  > * Módulos:  
+  >   * NGINX  
+  >     * Balanceamento de carga  
+  >     * Proxy reverso  
+
+* **3. Servidores de Aplicação**  
+  > * Responsável por: Processamento da lógica da aplicação  
+  > * Módulos:  
+  >   * API REST  
+  >     * Endpoints da aplicação  
+  >   * Autenticação  
+  >     * Verificação de identidade  
+  >   * Integração com Banco de Dados  
+  >     * MongoDB  
+
+* **4. Banco de Dados**  
+  > * Responsável por: Armazenamento estruturado e cache de dados  
+  > * Módulos:  
+  >   * MongoDB  
+  >     * 1 Primário + 2 Réplicas  
+  >   * Redis (cache)  
+  >     * Armazenamento temporário  
+  >     * Aceleração de acesso a dados  
+
+* **5. Armazenamento de Arquivos**  
+  > * Responsável por: Persistência de arquivos enviados pelo usuário  
+  > * Módulos:  
+  >   * Comprovantes  
+  >     * Arquivos PDF ou Imagem  
+  >   * Versionamento  
+  >     * Controle de versões dos arquivos  
+
+* **6. Serviços de Terceiros**  
+  > * Responsável por: Funcionalidades externas integradas via API  
+  > * Módulos:  
+  >   * Pagamento  
+  >     * API de serviços financeiros externos  
+
+## 🧰 Tecnologias Utilizadas
+
+- NGINX (Load Balancer)
+- Node.js / Express (API REST)
+- MongoDB (Banco NoSQL)
+- Redis (Cache)
+- MySQL/PostgreSQL (opcional para outros dados)
+- Integrações via API (Pagamentos, etc.)
+- Armazenamento de arquivos (S3, local ou similar)
+
+## 📊 Diagrama da Arquitetura
+
+Você pode visualizar o diagrama estrutural abaixo (ou incluir uma imagem diretamente no README):
+
+![Diagrama da Arquitetura](caminho/para/diagrama.png)
+
+---
+
+## ✍️ Contribuição
+
+Fique à vontade para abrir issues, sugerir melhorias ou enviar pull requests!
+
+## 📄 Licença
+
+Este projeto está licenciado sob a [MIT License](LICENSE).
