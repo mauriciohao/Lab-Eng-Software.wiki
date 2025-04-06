@@ -259,7 +259,43 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 
 # Diagrama de Componentes
 ![image](https://github.com/user-attachments/assets/10ed1feb-7a14-45fb-bad3-589265c5f85a)
+* **Usuário**  
+  > * Responsável por: Interagir com o sistema por meio da interface  
+  > * Comunicação com:  
+  >   * Gerenciador de despesas de membro  
 
+* **Gerenciador de despesas de membro**  
+  > * Responsável por: Gerenciar as despesas individuais dos usuários  
+  > * Comunicação com:  
+  >   * Gerenciador de despesas de grupo  
+
+* **Gerenciador de despesas de grupo**  
+  > * Responsável por: Consolidar despesas dos membros e gerenciar grupos  
+  > * Comunicação com:  
+  >   * Sistema de notificação  
+  >   * Sistema rateio  
+  >   * Gerador de pagamento  
+
+* **Sistema de notificação**  
+  > * Responsável por: Notificar membros sobre ações no grupo  
+
+* **Sistema rateio**  
+  > * Responsável por: Calcular divisão de despesas entre os membros do grupo  
+  > * Comunicação com:  
+  >   * Sistema de autenticação  
+
+* **Gerador de pagamento**  
+  > * Responsável por: Processar e gerar dados de pagamento  
+  > * Comunicação com:  
+  >   * Sistema de autenticação  
+
+* **Sistema de Autenticação**  
+  > * Responsável por: Verificar identidade e permissões dos usuários  
+  > * Comunicação com:  
+  >   * Base de dados  
+
+* **Base de dados**  
+  > * Responsável por: Armazenamento persistente de dados do sistema  
 
 # Diagrama de Deployment
 ![image](https://github.com/user-attachments/assets/e05182f9-fd10-41f4-a6b6-5d5d4dd9cee2)
