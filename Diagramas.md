@@ -220,14 +220,14 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 > * Gerar Relatório  
 
 **3. Camada de Domínio**
-**Responsável por:** Regra de negócio  
-**Módulos:**                 
-***Entidades**                         
+**Responsável por:** Regra de negócio      
+**Módulos:**                         
+* **Entidades**                            
 > * Usuário
 > * Grupo
 > * Despesa
 > * Divisão de Despesa
-***Serviços de Domínio**               
+* **Serviços de Domínio**                   
 > * Validador de Despesa
 > * Calculadora de Rateio   
 
