@@ -258,7 +258,7 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 > * Comprovantes PDF/Imagem
 
 # Diagrama de Componentes
-![image](https://github.com/user-attachments/assets/149d5679-bc1a-4aa9-8134-4afb7617d743)
+![image](https://github.com/user-attachments/assets/10ed1feb-7a14-45fb-bad3-589265c5f85a)
 
 
 # Diagrama de Deployment
