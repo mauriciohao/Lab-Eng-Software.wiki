@@ -263,3 +263,51 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 
 # Diagrama de Deployment
 ![image](https://github.com/user-attachments/assets/e05182f9-fd10-41f4-a6b6-5d5d4dd9cee2)
+* **1. Cliente**  
+  > * Responsável por: Interface de acesso do usuário  
+  > * Módulos:  
+  >   * Frontend  
+  >     * Mobile  
+  >     * Web via HTTPS  
+  >   * Comunicação  
+  >     * Protocolo HTTP  
+
+* **2. Balanceador de Carga**  
+  > * Responsável por: Distribuir requisições entre servidores  
+  > * Módulos:  
+  >   * NGINX  
+  >     * Balanceamento de carga  
+  >     * Proxy reverso  
+
+* **3. Servidores de Aplicação**  
+  > * Responsável por: Processamento da lógica da aplicação  
+  > * Módulos:  
+  >   * API REST  
+  >     * Endpoints da aplicação  
+  >   * Autenticação  
+  >     * Verificação de identidade  
+  >   * Integração com Banco de Dados  
+  >     * MongoDB  
+
+* **4. Banco de Dados**  
+  > * Responsável por: Armazenamento estruturado e cache de dados  
+  > * Módulos:  
+  >   * MongoDB  
+  >     * 1 Primário + 2 Réplicas  
+  >   * Redis (cache)  
+  >     * Armazenamento temporário  
+  >     * Aceleração de acesso a dados  
+
+* **5. Armazenamento de Arquivos**  
+  > * Responsável por: Persistência de arquivos enviados pelo usuário  
+  > * Módulos:  
+  >   * Comprovantes  
+  >     * Arquivos PDF ou Imagem  
+  >   * Versionamento  
+  >     * Controle de versões dos arquivos  
+
+* **6. Serviços de Terceiros**  
+  > * Responsável por: Funcionalidades externas integradas via API  
+  > * Módulos:  
+  >   * Pagamento  
+  >     * API de serviços financeiros externos  
