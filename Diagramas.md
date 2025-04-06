@@ -262,4 +262,4 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 
 
 # Diagrama de Deployment
-![image](https://github.com/user-attachments/assets/943bdc2f-b0fa-4b95-980c-0d3c487e9582)
+![image](https://github.com/user-attachments/assets/e05182f9-fd10-41f4-a6b6-5d5d4dd9cee2)
