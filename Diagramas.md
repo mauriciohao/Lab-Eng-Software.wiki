@@ -137,32 +137,47 @@ Se o membro desativar notificações, o sistema registra a preferência.
 https://docs.google.com/document/d/1MXmWzHSLUb4n3G0uFJkA3d-jOZKPi2FzEi2Kn6C5bOs/edit?usp=sharing
 
 # Diagrama de Classes de Dominio
-![image](https://github.com/user-attachments/assets/54aa8931-8107-4998-acb2-4e939464d2db)
+![image](https://github.com/user-attachments/assets/097e0a2d-eb41-4fe5-8309-8782829cf4fc)   
 
 # Diagrama de Estados
-![image](https://github.com/user-attachments/assets/45bfc8e8-df03-4e1f-99fd-e0043e2b81c1)
+![image](https://github.com/user-attachments/assets/951b6f43-70f5-4ea0-b6d8-03c465e82fb4)   
+![image](https://github.com/user-attachments/assets/96473319-b98b-41c7-b48c-22c24aa3c570)   
+![image](https://github.com/user-attachments/assets/c46c577b-13d7-4261-9c9b-7848432aa083)   
 
-![image](https://github.com/user-attachments/assets/c8431f20-eaf1-4ef8-96fd-cc14550a266c)
+# Diagrama de Sequencia  
 
+![image](https://github.com/user-attachments/assets/67ccf79b-06b8-43f2-977a-0cc712055ad5)    
+**Descrição:** Este diagrama mostra o fluxo de criação e gerenciamento de grupo:   
+1. Criador inicia a criação do grupo.
+1. O sistema valida permissões.
+1. O grupo é criado e um novo membro é registrado.
+1. Um código de convite é gerado.
+1. Uma notificação com o código é enviada ao membro.
+1. O membro aceita o convite e o sistema envia essa aceitação ao criador.
 
-# Diagrama de Sequencia
-O pagador inicia a criação do grupo → sistema valida e registra no banco de dados → gera código de convite.  
-![image](https://github.com/user-attachments/assets/8c1d7019-5a3a-4ad0-afac-a74e68dc7ea4)        
+![image](https://github.com/user-attachments/assets/be4ffe53-621c-4ef8-99c0-e56df1607101)   
+**Descrição:** Este diagrama representa o fluxo para adicionar e confirmar uma despesa:     
+1. O membro cadastra uma despesa (valor/prazo).
+1. O sistema adiciona a despesa.
+1. A despesa é registrada no sistema.
+1. O sistema pede confirmação da despesa.
+1. O membro pode editar a despesa.
+1. O sistema atualiza a despesa.
+1. O membro confirma.
+1. O sistema envia a despesa para o grupo (possivelmente com notificação).
 
-Membro usa código válido → sistema vincula ao grupo → notifica o pagador.      
-![image](https://github.com/user-attachments/assets/232a5563-2210-4533-9d62-38873f287f1d)     
+![image](https://github.com/user-attachments/assets/02df0245-c342-451a-b516-c7f5a8660441)   
+**Descrição:** Este diagrama cobre o processo de pagamento de uma despesa e notificação:   
+1. O membro confirma o valor da despesa.
+1. O sistema (rateio) calcula as dívidas.
+1. O valor é atualizado.
+1. O membro realiza o pagamento, podendo ser:
+    * 3.1 pagamento individual (parte da dívida)
+    * 3.2 pagamento total
 
-Pagador/membro adiciona despesa → sistema divide valores → notifica todos.     
-![image](https://github.com/user-attachments/assets/023a8dd2-75a8-4d82-a522-df4100124150)    
-
-Sistema envia alertas multicanal (app/e-mail) → membros interagem.   
-![image](https://github.com/user-attachments/assets/4490f2fc-ace6-4a6b-8c01-5e5b018f8982)       
-
-Membro quita débito → sistema atualiza status → avisa pagador.     
-![image](https://github.com/user-attachments/assets/235ecbeb-ae08-4de1-bafd-5c013045fc73)     
-
-Usuário aplicar filtros → sistema consulta BD → exibe relatório personalizado.     
-![image](https://github.com/user-attachments/assets/3d1b1fd7-a595-480a-a1b5-4cb102217810)   
+1. O comprovante é enviado.
+1. O sistema confirma o pagamento.
+1. O sistema notifica os envolvidos.
 
 # Diagrama de Comunicação  
 O diagrama representa o processo completo de lançamento de despesa, desde a autenticação até o envio de notificações aos membros — exatamente como descrito no UC02 - Lançar Despesa.   
@@ -172,7 +187,75 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
 ![image](https://github.com/user-attachments/assets/ea8426c3-3271-496e-9c7d-b730df4e1f62)
 
 # Diagrama de Pacotes
-![image](https://github.com/user-attachments/assets/54f49fbd-e43d-4873-8124-675d28659474)
+![image](https://github.com/user-attachments/assets/634dd81b-8764-4f5f-bb82-bcb80cf431ae)    
+**1. Camada de Apresentação (UI)**   
+**Responsável por:** Interface com o usuário   
+**Módulos:**   
+* **Autenticação**   
+> * Login  
+> * Registro   
+* **Gerenciamento de Usuários**
+> * Perfil do Usuário
+> * Grupos
+* **Gerenciamento de Despesas**
+> * Adicionar Despesa
+> * Visualizar Despesas
+* **Relatórios**   
+> * Relatório Mensal
+> * Relatório por Categoria/Grupo   
+
+**2. Camada de Aplicação**     
+**Responsável por:** Casos de uso e controle de fluxo       
+**Módulos:**     
+* **Autenticação**         
+> * Gestão de Sessão
+> * Autorização
+* **Gerenciamento de Usuários**           
+> * Criar/Editar Usuário
+> * Gerenciar Membros do Grupo
+* **Gerenciamento de Despesas**         
+> * Calcular Divisão
+> * Gerar Cobranças
+* **Relatórios**           
+> * Gerar Relatório  
+
+**3. Camada de Domínio**
+**Responsável por:** Regra de negócio  
+**Módulos:**                 
+***Entidades**                         
+> * Usuário
+> * Grupo
+> * Despesa
+> * Divisão de Despesa
+***Serviços de Domínio**               
+> * Validador de Despesa
+> * Calculadora de Rateio   
+
+**4. Camada de Serviços / Middleware**   
+**Responsável por:** Integrações e serviços externos    
+**Módulos:**
+* **Autenticação**   
+> * Serviço de Autenticação Externa 
+> * Serviço de Autorização 
+* **Notificações**   
+> * Envio de e-mail/SMS
+* **Pagamentos**   
+> * Integração com Gateway de Pagamento
+* **Armazenamento**   
+> * Upload de Comprovantes (Amazon S3)
+
+**5. Camada de Persistência**   
+**Responsável por:** Acesso e armazenamento de dados  
+**Módulos:** 
+* **Repositórios**  
+> * Usuário 
+> * Grupo
+> * Despesa
+* **Banco de Dados**   
+> * MySQL/PostgreSQL
+> * MongoDB
+* **Armazenamento de Arquivos**   
+> * Comprovantes PDF/Imagem
 
 # Diagrama de Componentes
 ![image](https://github.com/user-attachments/assets/149d5679-bc1a-4aa9-8134-4afb7617d743)
