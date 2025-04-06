@@ -367,29 +367,3 @@ A arquitetura está dividida em seis camadas principais:
   > * Módulos:  
   >   * Pagamento  
   >     * API de serviços financeiros externos  
-
-## 🧰 Tecnologias Utilizadas
-
-- NGINX (Load Balancer)
-- Node.js / Express (API REST)
-- MongoDB (Banco NoSQL)
-- Redis (Cache)
-- MySQL/PostgreSQL (opcional para outros dados)
-- Integrações via API (Pagamentos, etc.)
-- Armazenamento de arquivos (S3, local ou similar)
-
-## 📊 Diagrama da Arquitetura
-
-Você pode visualizar o diagrama estrutural abaixo (ou incluir uma imagem diretamente no README):
-
-![Diagrama da Arquitetura](caminho/para/diagrama.png)
-
----
-
-## ✍️ Contribuição
-
-Fique à vontade para abrir issues, sugerir melhorias ou enviar pull requests!
-
-## 📄 Licença
-
-Este projeto está licenciado sob a [MIT License](LICENSE).
