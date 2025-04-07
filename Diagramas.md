@@ -298,7 +298,7 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
   > * Responsável por: Armazenamento persistente de dados do sistema  
 
 # Diagrama de Deployment
-![image](https://github.com/user-attachments/assets/e05182f9-fd10-41f4-a6b6-5d5d4dd9cee2)
+![image](https://github.com/user-attachments/assets/77ce6a5c-ee62-478b-9f61-8d47dc197f78)    
 * **Cliente**  
   > * Responsável por: Interface de acesso do usuário  
   > * Módulos:  
@@ -333,14 +333,6 @@ O diagrama representa o processo completo de lançamento de despesa, desde a aut
   >   * Redis (cache)  
   >     * Armazenamento temporário  
   >     * Aceleração de acesso a dados  
-
-* **Armazenamento de Arquivos**  
-  > * Responsável por: Persistência de arquivos enviados pelo usuário  
-  > * Módulos:  
-  >   * Comprovantes  
-  >     * Arquivos PDF ou Imagem  
-  >   * Versionamento  
-  >     * Controle de versões dos arquivos  
 
 * **Serviços de Terceiros**  
   > * Responsável por: Funcionalidades externas integradas via API  
