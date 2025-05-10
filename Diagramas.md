@@ -2,51 +2,67 @@
 ![image](https://github.com/user-attachments/assets/7630c7d3-0fc7-4237-bf1b-88a94323934f)    
 
 
-**UC01 - Gerenciar Grupo**     
-**Ator Principal:** Criador do Grupo    
-**Atores Secundários:** Membro (para aceitar convite)    
-**Resumo:** Criar grupo, convidar/remover membros e gerenciar participações.   
-**Pré-condições:** Criador autenticado.   
-**Pós-condições:** Grupo atualizado e membros notificados(UC08).     
-**Cenário Principal:**     
-1. Criador seleciona "Criar Grupo" e define nome/regras.
-1. Convida membros via link ou e-mail.
-1. Membros recebem convite e aceitam para entrar no grupo.
-1. Criador pode remover membros a qualquer momento.       
-                
-**Cenários Alternativos:**   
-Se um membro recusar o convite, o sistema remove-o da lista pendente.    
+**UC01 - Gerenciar Grupo**  
+**Ator Principal:** Criador do Grupo  
+**Atores Secundários:** Membro (para aceitar convite)  
+**Resumo:** Criar grupo, convidar/remover membros e gerenciar participações.  
+**Pré-condições:** Criador autenticado.  
+**Pós-condições:** Grupo atualizado e membros notificados (UC08).  
 
----       
-**UC02 - Lançar Despesa**   
-**Ator Principal:** Membro    
-**Atores Secundários:** Criador    
-**Resumo:** Adicionar, editar, visualizar ou cancelar despesas com prazo de até 30 dias.    
-**Pré-condições:** Membro autenticado e no grupo ativo(UC01).    
-**Pós-condições:** Despesa registrada e notificações enviadas(UC08).    
-**Cenário Principal:**    
-1. Membro seleciona "Adicionar Despesa".
-1. Preenche valor, descrição, categoria e prazo de vencimento (máximo 30 dias).
-1. Sistema valida e registra a despesa.
-1. Membros podem visualizar, editar (antes do vencimento) ou cancelar a despesa.     
-               
-**Cenários Alternativos:**     
-Se o prazo ultrapassar 30 dias, o sistema rejeita a despesa. 
-  
---- 
-**UC03 - Criar Rateio**   
-**Ator Principal:** Criador   
-**Atores Secundários:** Membro/Sistema (para cálculos automáticos).    
-**Resumo:** Definir prazo de vencimento e iniciar cálculo automático de rateio até a data limite.    
-**Pré-condições:** Despesas lançadas e prazo definido(UC02).    
-**Pós-condições:** Rateio em andamento com contagem regressiva.    
-**Cenário Principal:**     
-1. Criador seleciona "Criar Rateio" após adicionar despesas.
-1. Sistema inicia cálculo progressivo das dívidas.
-1. Rateio é fechado automaticamente no prazo definido.  
-                
-**Cenários Alternativos:**    
-Se nenhuma despesa for adicionada, o sistema bloqueia a criação do rateio.  
+**Cenário Principal:**  
+1. Criador seleciona **"Criar Grupo"** e define nome e regras.  
+2. Convida membros via link,e-mail ou  Código de convite .  
+3. Membros recebem convite e aceitam para entrar no grupo.  
+4. Criador pode remover membros a qualquer momento.  
+
+**Cenários Alternativos:**  
+- Se um membro recusar o convite, o sistema remove-o da lista pendente.  
+
+---
+
+**UC02 - Lançar Despesa**  
+**Ator Principal:** Membro  
+**Atores Secundários:** Criador  
+**Resumo:** Adicionar, editar, visualizar ou cancelar despesas com prazo de até 30 dias.  
+**Pré-condições:** Membro autenticado e em grupo ativo (UC01).  
+**Pós-condições:** Despesa registrada e notificações enviadas (UC08).  
+
+**Cenário Principal:**  
+1. Membro seleciona **"Adicionar Despesa"**.  
+2. Preenche:  
+   - Valor  
+   - Descrição (ex: "Compras no Supermercado XYZ")  
+   - Categoria (alimentação, transporte, etc.)  
+   - Prazo de vencimento (**máximo 30 dias**)  
+   - Anexa comprovante (imagem/PDF)  
+3. Sistema valida e registra a despesa.  
+4. Membro pode:  
+   - Visualizar detalhes  
+   - Editar (antes do vencimento)  
+   - Cancelar despesa  
+
+**Cenários Alternativos:**  
+- Se o prazo ultrapassar **30 dias**, o sistema rejeita a despesa.  
+
+---
+
+**UC03 - Criar Rateio**  
+**Ator Principal:** Criador  
+**Atores Secundários:** Membro/Sistema (para cálculos automáticos)  
+**Resumo:** Definir prazo de vencimento e iniciar cálculo de rateio até a data limite.  
+**Pré-condições:** Despesas lançadas e prazo definido (UC02).  
+**Pós-condições:** Rateio em andamento com contagem regressiva.  
+
+**Cenário Principal:**  
+1. Criador seleciona **"Criar Rateio"** após adicionar despesas.  
+2. Escolhe o tipo de rateio:  
+   - **Manual:** Define valores individuais para cada membro.  
+   - **Automático:** Divide igualmente o valor total entre os membros.  
+3. Sistema inicia cálculo progressivo das dívidas.  
+4. Rateio é **fechado automaticamente** no prazo definido.  
+
+**Cenários Alternativos:**  
+- Se nenhuma despesa for adicionada, o sistema bloqueia a criação do rateio.    
  
 ---
 **UC04 - Gerar Pagamento**   
