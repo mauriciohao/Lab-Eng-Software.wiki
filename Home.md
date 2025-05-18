@@ -5,8 +5,8 @@ Desenvolvemos uma plataforma que automatiza a gestão de despesas, eliminando a 
 Nosso objetivo é simplificar a vida financeira dos usuários, oferecendo uma solução integrada e eficiente para gerenciar contas com praticidade e segurança.
 
 
-## LINK NO YOUTUBE - TG3 - Sprint 1
-https://youtu.be/ycAAlNwYz2o
+## LINK NO YOUTUBE 
+TG3 - Sprint 1 - https://youtu.be/ycAAlNwYz2o
 
 ## GRUPO
 **Minicurrículo**
