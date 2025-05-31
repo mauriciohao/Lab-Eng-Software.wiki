@@ -36,6 +36,7 @@ Justificativa da tática: Garante que o frontend receba a resposta correta em te
 Como a tática será implementada?: Verificação de status HTTP 200 e conferência do payload no frontend
 
 
+
 🔹 Estória 2: Exibição de valor total e divisão na lista de despesas
 🟩 Especificação do Cenário do RNF
 
@@ -72,6 +73,7 @@ Tática selecionada: Validação e pré-processamento de dados no backend
 Justificativa da tática: Reduz erros de exibição e melhora tempo de resposta
 
 Como a tática será implementada?: Backend envia valores já processados via API e frontend apenas exibe
+
 
 
 🔹 Estória 3: Botão “Fechar rateio” criado no frontend, mas ainda não funcional
@@ -112,6 +114,7 @@ Justificativa da tática: Evita que o sistema registre rateios parcialmente fech
 Como a tática será implementada?: Backend usará transação de banco de dados para garantir fechamento completo ou nenhum
 
 
+
 🔹 Estória 4: Divisão manual ainda não permite divisão personalizada por valor
 🟩 Especificação do Cenário do RNF
 
@@ -150,6 +153,7 @@ Justificativa da tática: Facilita o ajuste dinâmico pelo usuário e previne er
 Como a tática será implementada?: Frontend calcula a soma em tempo real conforme valores são digitados e exibe alerta se não fechar o total; backend valida novamente antes de salvar
 
 
+
 🔹 Estória 5: Anonimização de dados dos usuários
 🟩 Especificação do Cenário do RNF
 
@@ -186,6 +190,7 @@ Tática selecionada: Pseudonimização de dados via backend
 Justificativa da tática: Garante que apenas usuários autorizados visualizem dados reais
 
 Como a tática será implementada?: Backend retorna nomes como “Usuário X” e e-mails truncados (“***@dominio.com”) caso o usuário visualizador não pertença ao grupo da despesa
+
 
 
 🔹 Estória 6: Garantia de privacidade nas despesas dos usuários
