@@ -7,7 +7,7 @@ Nosso objetivo é simplificar a vida financeira dos usuários, oferecendo uma so
 
 ## LINK NO YOUTUBE 
 TG3 - Sprint 1 - https://youtu.be/ycAAlNwYz2o    
-TG4 - Sprint 2 - 
+TG4 - Sprint 2 - https://youtu.be/-kg652uA-fE
 
 ## GRUPO
 **Minicurrículo**
