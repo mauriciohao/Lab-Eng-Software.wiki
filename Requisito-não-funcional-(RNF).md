@@ -1,4 +1,4 @@
-* 🔹 Estória 1: Criação do código de convite (resolvido no backend)
+🔹 Estória 1: Criação do código de convite (resolvido no backend)
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-01
@@ -37,7 +37,7 @@ Como a tática será implementada?: Verificação de status HTTP 200 e conferên
 
 
 
-* 🔹 Estória 2: Exibição de valor total e divisão na lista de despesas
+🔹 Estória 2: Exibição de valor total e divisão na lista de despesas
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-02
@@ -76,7 +76,7 @@ Como a tática será implementada?: Backend envia valores já processados via AP
 
 
 
-* 🔹 Estória 3: Botão “Fechar rateio” criado no frontend, mas ainda não funcional
+🔹 Estória 3: Botão “Fechar rateio” criado no frontend, mas ainda não funcional
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-03
@@ -115,7 +115,7 @@ Como a tática será implementada?: Backend usará transação de banco de dados
 
 
 
-* 🔹 Estória 4: Divisão manual ainda não permite divisão personalizada por valor
+🔹 Estória 4: Divisão manual ainda não permite divisão personalizada por valor
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-04
@@ -154,7 +154,7 @@ Como a tática será implementada?: Frontend calcula a soma em tempo real confor
 
 
 
-* 🔹 Estória 5: Anonimização de dados dos usuários
+🔹 Estória 5: Anonimização de dados dos usuários
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-05
@@ -193,7 +193,7 @@ Como a tática será implementada?: Backend retorna nomes como “Usuário X” 
 
 
 
-* 🔹 Estória 6: Garantia de privacidade nas despesas dos usuários
+🔹 Estória 6: Garantia de privacidade nas despesas dos usuários
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-06
