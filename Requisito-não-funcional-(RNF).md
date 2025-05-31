@@ -1,97 +1,111 @@
-✅ Estória 1: Criação do código de convite
-*> Requisito Não Funcional: Disponibilidade
-*> O sistema deve garantir que o código gerado no backend esteja disponível no frontend em tempo real.
+🔹 Estória 1: Criação do código de convite (resolvido no backend)
+🟩 Especificação do Cenário do RNF
 
-*> Cenário:
-*> Fonte do estímulo: Usuário autenticado
-*> Estímulo: Requisição de geração de código
-*> Artefato: API de backend
-*> Ambiente de operação: Aplicação web com conexão ativa
-*> Resposta: O código deve ser retornado e exibido no frontend
-*> Medida da resposta: Disponível em até 2 segundos
+Id. cenário: RNF-01
 
-*> Tática arquitetural adotada:
-*> Confirmação de entrega via API
-*> Backend envia resposta HTTP 200 com payload validado. O frontend exibe imediatamente o código.
+Título do cenário: Confirmação da entrega de código de convite ao frontend
 
-✅ Estória 2: Exibição do valor total e divisão na lista de despesas
-*> Requisito Não Funcional: Usabilidade
-*> Os valores devem ser exibidos corretamente, com leitura clara e sem erro de cálculo.
+Requisito funcional associado: Geração de código de convite
 
-*> Cenário:
-*> Fonte do estímulo: Usuário visualizando lista de despesas
-*> Estímulo: Abertura da tela de despesas
-*> Artefato: API e componente de frontend
-*> Ambiente de operação: Navegador web com conexão ativa
-*> Resposta: Exibição correta de valor total e dividido
-*> Medida da resposta: Apresentação correta em até 1 segundo
+Atributo de qualidade: Disponibilidade
 
-*> Tática arquitetural adotada:
-*> Pré-processamento dos valores no backend
-*> API já retorna valores calculados para o frontend apenas exibir.
+Componente do cenário:
 
-🟡 Estória 3: Fechar rateio (botão criado, mas ainda não funcional)
-*> Requisito Não Funcional: Confiabilidade
-*> O sistema deve garantir que o fechamento do rateio seja feito de forma consistente e sem falhas.
+Fonte do estímulo: Usuário autenticado
 
-*> Cenário:
-*> Fonte do estímulo: Usuário clicando em “Fechar rateio”
-*> Estímulo: Solicitação de fechamento
-*> Artefato: Backend de rateio
-*> Ambiente de operação: Rateio já calculado e pronto para fechar
-*> Resposta: Fechamento é salvo sem inconsistência
-*> Medida da resposta: Operação concluída ou revertida 100%
+Estímulo: Requisição para geração de código de convite
 
-*> Tática arquitetural adotada:
-*> Transação atômica com rollback
-*> Backend usa transação no banco para garantir que o rateio seja completamente salvo ou revertido.
+Artefato: API de backend para geração de código
 
-🟡 Estória 4: Divisão manual incompleta
-*> Requisito Não Funcional: Usabilidade
-*> O usuário deve conseguir inserir valores diferentes manualmente para cada pessoa.
+Ambiente de operação: Ambiente web com conexão ativa entre frontend e backend
 
-*> Cenário:
-*> Fonte do estímulo: Usuário utilizando divisão manual
-*> Estímulo: Seleção de usuários e valores
-*> Artefato: Frontend e API de divisão
-*> Ambiente de operação: Gasto selecionado e usuários carregados
-*> Resposta: Permitir inserção de valores diferentes por usuário
-*> Medida da resposta: Soma dos valores = total do gasto
+Resposta: O código gerado deve estar disponível via API para o frontend
 
-*> Tática arquitetural adotada:
-*> Validação local com feedback em tempo real
-*> Frontend calcula a soma e alerta se houver erro; backend valida antes de salvar.
+Medida da resposta: O código deve estar acessível no frontend em até 2 segundos após a requisição
 
-🔒 Estória 5: Anonimização de dados
-*> Requisito Não Funcional: Segurança
-*> Dados pessoais de usuários devem ser ocultados quando visualizados por terceiros.
+🟦 Registro da Tática Arquitetural
 
-*> Cenário:
-*> Fonte do estímulo: Acesso a dados de outro usuário
-*> Estímulo: Exportação ou visualização de dados
-*> Artefato: API e banco de dados
-*> Ambiente de operação: Acesso externo a grupos de despesas
-*> Resposta: Dados devem ser anonimizados
-*> Medida da resposta: 100% das respostas sem dados pessoais
+Id. Cenários associados: RNF-01
 
-*> Tática arquitetural adotada:
-*> Pseudonimização no backend
-*> API substitui nome e e-mail por apelidos ou máscaras caso o usuário não esteja no grupo.
+Possíveis táticas: Monitoramento da disponibilidade da API, confirmação de entrega, fila de mensagens
 
-🔐 Estória 6: Privacidade das despesas
-*> Requisito Não Funcional: Privacidade
-*> Somente usuários participantes de uma despesa podem visualizá-la.
+Tática selecionada: Confirmação de entrega via API (resposta HTTP com payload verificado)
 
-*> Cenário:
-*> Fonte do estímulo: Acesso não autorizado
-*> Estímulo: Tentativa de abrir despesa alheia
-*> Artefato: Backend de autorização
-*> Ambiente de operação: Sistema autenticado, rota protegida
-*> Resposta: Acesso negado com mensagem ou redirecionamento
-*> Medida da resposta: 100% dos acessos indevidos são bloqueados
+Justificativa da tática: Garante que o frontend receba a resposta correta em tempo hábil
 
-*> Tática arquitetural adotada:
-*> Autorização baseada em usuário no backend
-*> Middleware verifica se o usuário pertence à despesa antes de retornar dados.
+Como a tática será implementada?: Verificação de status HTTP 200 e conferência do payload no frontend
 
+🔹 Estória 2: Exibição de valor total e divisão na lista de despesas
+🟩 Especificação do Cenário do RNF
+
+Id. cenário: RNF-02
+
+Título do cenário: Correção na exibição de valores na lista de despesas
+
+Requisito funcional associado: Visualização de despesas
+
+Atributo de qualidade: Usabilidade
+
+Componente do cenário:
+
+Fonte do estímulo: Usuário autenticado visualizando lista de despesas
+
+Estímulo: Abertura da tela de despesas
+
+Artefato: Componente de frontend e API de cálculo de despesas
+
+Ambiente de operação: Navegador web padrão, conexão com backend ativa
+
+Resposta: O valor total e o valor dividido devem ser exibidos corretamente
+
+Medida da resposta: Os valores devem carregar e aparecer em até 1 segundo com exatidão de 100%
+
+🟦 Registro da Tática Arquitetural
+
+Id. Cenários associados: RNF-02
+
+Possíveis táticas: Validação de dados no frontend, feedback visual, separação de cálculos no backend
+
+Tática selecionada: Validação e pré-processamento de dados no backend
+
+Justificativa da tática: Reduz erros de exibição e melhora tempo de resposta
+
+Como a tática será implementada?: Backend envia valores já processados via API e frontend apenas exibe
+
+🔹 Estória 3: Botão “Fechar rateio” criado no frontend, mas ainda não funcional
+🟩 Especificação do Cenário do RNF
+
+Id. cenário: RNF-03
+
+Título do cenário: Implementação do fechamento de rateio com controle de consistência
+
+Requisito funcional associado: Fechar rateio
+
+Atributo de qualidade: Confiabilidade
+
+Componente do cenário:
+
+Fonte do estímulo: Usuário autenticado clicando no botão “Fechar rateio”
+
+Estímulo: Solicitação de fechamento de rateio
+
+Artefato: Módulo de backend responsável por registrar o fechamento
+
+Ambiente de operação: Sistema em estado estável, com cálculos de rateio já realizados
+
+Resposta: Fechamento de rateio registrado sem inconsistências
+
+Medida da resposta: Registro persistente e verificado em banco de dados; confirmação ao usuário em até 2 segundos
+
+🟦 Registro da Tática Arquitetural
+
+Id. Cenários associados: RNF-03
+
+Possíveis táticas: Transações atômicas, logs de auditoria, verificação dupla
+
+Tática selecionada: Transação atômica com rollback automático em erro
+
+Justificativa da tática: Evita que o sistema registre rateios parcialmente fechados
+
+Como a tática será implementada?: Backend usará transação de banco de dados para garantir fechamento completo ou nenhum
 
