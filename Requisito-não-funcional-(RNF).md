@@ -1,4 +1,4 @@
-🔹 Estória 1: Criação do código de convite (resolvido no backend)
+🔹 Estória 1: Criação do código de convite (resolvido no backend)      
 🟩 Especificação do Cenário do RNF
 
 Id. cenário: RNF-01
@@ -21,9 +21,9 @@ Ambiente de operação: Ambiente web com conexão ativa entre frontend e backend
 
 Resposta: O código gerado deve estar disponível via API para o frontend
 
-Medida da resposta: O código deve estar acessível no frontend em até 2 segundos após a requisição
+Medida da resposta: O código deve estar acessível no frontend em até 2 segundos após a requisição    
 
-🟦 Registro da Tática Arquitetural
+🟦 Registro da Tática Arquitetural    
 
 Id. Cenários associados: RNF-01
 
@@ -37,8 +37,8 @@ Como a tática será implementada?: Verificação de status HTTP 200 e conferên
 
 
 
-🔹 Estória 2: Exibição de valor total e divisão na lista de despesas
-🟩 Especificação do Cenário do RNF
+🔹 Estória 2: Exibição de valor total e divisão na lista de despesas      
+🟩 Especificação do Cenário do RNF       
 
 Id. cenário: RNF-02
 
