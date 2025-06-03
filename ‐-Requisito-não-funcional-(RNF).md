@@ -57,4 +57,12 @@ graph TD
 * Registrar logs de tentativa de geração
 * Configurar tamanho do código conforme ambiente (produção vs testes)
 * Migrar para identificadores base64 ou alfanuméricos mais curtos
-* Adicionar cache ou bloom filter se banco crescer muito
+* Adicionar cache ou bloom filter se banco crescer muito 
+
+---
+**Link do nuvem**   
+https://frontend-controle-gasto.onrender.com
+
+**Link do video**   
+
+
