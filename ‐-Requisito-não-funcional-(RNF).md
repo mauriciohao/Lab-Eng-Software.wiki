@@ -1,4 +1,4 @@
-**RNF-GRUPO-001 – Geração automática de código de convite**
+**RNF-CRIAÇÂO DO GRUPO-001 – Geração automática de código de convite**
 
 **Descrição Geral**
 
@@ -10,7 +10,7 @@ Este Requisito Não Funcional está relacionado à criação automática de cód
 
 | Campo                     | Descrição                                                                 |
 |--------------------------|---------------------------------------------------------------------------|
-| **ID do cenário**        | RNF-GRUPO-005                                                             |
+| **ID do cenário**        | RNF-CRIAÇÂO DO GRUPO-001                                                           |
 | **Título do cenário**    | Geração automática de código único de convite para grupo                  |
 | **Requisito funcional**  | `POST /api/grupo` – Criação de grupo                                      |
 | **Atributo de qualidade**| Usabilidade + Confiabilidade                                              |
