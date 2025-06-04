@@ -2,7 +2,7 @@
 
 **Descrição Geral**
 
-Este Requisito Não Funcional está relacionado à criação automática de códigos de convite únicos no momento da criação de um grupo. A funcionalidade visa garantir **confiabilidade**, **usabilidade** e **segurança**, evitando duplicações e facilitando a adesão de novos membros.
+Durante a criação de um grupo, o sistema deve gerar automaticamente um código de convite único, seguro e reutilizável, garantindo que cada grupo tenha um identificador público exclusivo para entrada de novos membros.
 
 ---
 
@@ -11,22 +11,22 @@ Este Requisito Não Funcional está relacionado à criação automática de cód
 | Campo                     | Descrição                                                                 |
 |--------------------------|---------------------------------------------------------------------------|
 | **ID do cenário**        | RNF-CRIAÇÂO DO GRUPO-001                                                           |
-| **Título do cenário**    | Geração automática de código único de convite para grupo                  |
-| **Requisito funcional**  | `POST /api/grupo` – Criação de grupo                                      |
-| **Atributo de qualidade**| Usabilidade + Confiabilidade                                              |
-| **Fonte do estímulo**    | Usuário autenticado                                                       |
-| **Estímulo**             | Requisição de criação de grupo com nome e descrição                       |
-| **Artefato**             | `grupo_service.py` + `models/grupo.py`                                    |
-| **Ambiente**             | Backend Flask + SQLite, acessado por múltiplos usuários simultâneos       |
-| **Resposta esperada**    | Código único de convite gerado e retornado ao usuário                     |
-| **Medição da resposta**  | 100% dos grupos criados têm código único, sem colisões em 10.000 execuções|
+| **Título do cenário**    | Geração automática e única de código de convite                  |
+| **Requisito funcional**  | `POST /grupo` – Criação de grupo                                      |
+| **Atributo de qualidade**| Confiabilidade + Usabilidade + Segurança                                              |
+| **Fonte do estímulo**    | Usuário autenticado criando novo grupo                                                      |
+| **Estímulo**             | Envio de requisição com nome, descrição, regras e membros                      |
+| **Artefato**             | `grupo_service.py` + `controlador_grupo.py`                                    |
+| **Ambiente**             | Backend Flask com banco SQLite/PostgreSQL, múltiplos acessos concorrentes      |
+| **Resposta esperada**    | Código de convite aleatório, exclusivo e salvo no banco                    |
+| **Medição da resposta**  | 100% dos grupos criados têm código único, sem colisões em 100 execuções|
 
 ---
 
 **Tática Arquitetônica**
 
 **Tática Selecionada**
-> **Geração de identificadores aleatórios seguros e únicos usando `secrets.token_urlsafe(6)`**
+> **Geração de identificador seguro via secrets.choice() e verificação de unicidade**
 
 **Justificativa**
 - Elimina dependência do usuário em criar identificadores
@@ -34,25 +34,29 @@ Este Requisito Não Funcional está relacionado à criação automática de cód
 - Evita colisões de códigos com verificação de unicidade no banco
 
 **Como foi implementada**
-- A função `gerar_codigo_convite_unico()` gera um código e verifica no banco com:
+- A função `gerar_codigo_convite()` gera um código e verifica no banco com:
 ```python
-codigo = secrets.token_urlsafe(6)
-while Grupo.query.filter_by(codigo_convite=codigo).first():
-    codigo = secrets.token_urlsafe(6)    
+codigo_convite = gerar_codigo_convite()
+while Grupo.query.filter_by(codigo_convite=codigo_convite).first():
+    codigo_convite = gerar_codigo_convite()  
 ```
 
-**Diagrama de Fluxo **
+**Diagrama de Fluxo**
 
 ```mermaid
 graph TD
   A["Usuário Autenticado"] --> B["POST /api/grupo"]
-  B --> C["controlador_grupo.py"]
-  C --> D["grupo_service.py"]
-  D --> E["gerar_codigo_convite_unico"]
+  B --> C["POST /grupos"]
+  C --> D["Recebe dados: nome, descrição, regras, membros"]
+  D --> E["gera código com gerar_codigo_convite()"]
   E --> F["Verifica unicidade no banco"]
   F --> G["Código salvo no banco"]
   G --> H["Retorna JSON com código"]
 ```
+**Evidência de Implementação no Código**    
+
+![image](https://github.com/user-attachments/assets/4ad6e0fa-4572-4ede-b942-9da28cef3bfa)    
+
 **Melhorias Futuras**
 * Registrar logs de tentativa de geração
 * Configurar tamanho do código conforme ambiente (produção vs testes)
