@@ -1,44 +1,41 @@
-**RNF-CRIAÇÂO DO GRUPO-001 – Geração automática de código de convite**
+**RNF-Login-001 – Armazenamento seguro de senha (Segurança)**
 
 **Descrição Geral**
 
-Durante a criação de um grupo, o sistema deve gerar automaticamente um código de convite único, seguro e reutilizável, garantindo que cada grupo tenha um identificador público exclusivo para entrada de novos membros.
-
+As senhas dos usuários devem ser armazenadas exclusivamente em formato criptografado no banco de dados, garantindo que mesmo com um vazamento de dados, os atacantes não tenham acesso direto às credenciais.
 ---
 
 **Cenário (Formato Kazman)**
 
 | Campo                     | Descrição                                                                 |
 |--------------------------|---------------------------------------------------------------------------|
-| **ID do cenário**        | RNF-CRIAÇÂO DO GRUPO-001                                                           |
-| **Título do cenário**    | Geração automática e única de código de convite                  |
-| **Requisito funcional**  | `POST /grupo` – Criação de grupo                                      |
-| **Atributo de qualidade**| Confiabilidade + Usabilidade + Segurança                                              |
-| **Fonte do estímulo**    | Usuário autenticado criando novo grupo                                                      |
-| **Estímulo**             | Envio de requisição com nome, descrição, regras e membros                      |
-| **Artefato**             | `grupo_service.py` + `controlador_grupo.py`                                    |
-| **Ambiente**             | Backend Flask com banco SQLite/PostgreSQL, múltiplos acessos concorrentes      |
-| **Resposta esperada**    | Código de convite aleatório, exclusivo e salvo no banco                    |
-| **Medição da resposta**  | 100% dos grupos criados têm código único, sem colisões em 100 execuções|
+| **ID do cenário**        | RNF-Login-001                                                           |
+| **Título do cenário**    | Armazenamento seguro de senhas               |
+| **Requisito funcional**  | `POST /register` – Cadastro de novo usuário                                    |
+| **Atributo de qualidade**| Segurança                                              |
+| **Fonte do estímulo**    | Usuário submetendo formulário de cadastro                                                      |
+| **Estímulo**             | Envio de e-mail e senha via cadastro (cadastro.html)                     |
+| **Artefato**             | `auth.py` + `usuario.py`                                    |
+| **Ambiente**             | Backend Flask + SQLite/PostgreSQL      |
+| **Resposta esperada**    | Senha armazenada criptografada                    |
+| **Medição da resposta**  | Banco de dados não possui nenhuma senha em texto plano (senha LIKE '%123%' = 0 resultados)|
 
 ---
 
 **Tática Arquitetônica**
 
 **Tática Selecionada**
-> **Geração de identificador seguro via secrets.choice() e verificação de unicidade**
+> **Uso de hashing seguro com bcrypt**
 
 **Justificativa**
-- Elimina dependência do usuário em criar identificadores
-- Melhora segurança e experiência do usuário
-- Evita colisões de códigos com verificação de unicidade no banco
+- Garante irreversibilidade da senha; mesmo acesso ao banco não compromete os dados
 
 **Como foi implementada**
-- A função `gerar_codigo_convite()` gera um código e verifica no banco com:
+
 ```python
-codigo_convite = gerar_codigo_convite()
-while Grupo.query.filter_by(codigo_convite=codigo_convite).first():
-    codigo_convite = gerar_codigo_convite()  
+from werkzeug.security import generate_password_hash
+usuario.senha = generate_password_hash(dados.get("senha"))
+ 
 ```
 
 **Diagrama de Fluxo**
