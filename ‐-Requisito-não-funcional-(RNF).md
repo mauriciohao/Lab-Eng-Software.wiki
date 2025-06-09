@@ -52,6 +52,12 @@ graph TD
   E --> F["Retorna sucesso para o frontend"]
 ```
 ---
+## Evidência   
+
+![image](https://github.com/user-attachments/assets/09f9d3b1-002b-4c3e-8921-9da04e699781)    
+![image](https://github.com/user-attachments/assets/45d4b7e9-cc78-4af6-b4fe-9ac11821af20)
+
+---
 ## Melhorias Futuras
 * Aplicar políticas de senha (mínimo de 8 caracteres, símbolos etc.)
 * Implementar autenticação em dois fatores (2FA)
