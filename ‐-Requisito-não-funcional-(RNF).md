@@ -76,7 +76,7 @@ Durante a criação de um novo grupo, o sistema deve validar se os campos obriga
 | **Atributo de qualidade**| Robustez + Usabilidade                                                                 |
 | **Fonte do estímulo**    | Usuário submetendo formulário de criação de grupo                                 |
 | **Estímulo**             | Envio de dados via criar-grupo.html (nome, descrição, regras, membros)                     |
-| **Artefato**             | `criar-grupo.html` (frontend) + `controlador_grupo.py` (backend)                                                   |
+| **Artefato**             | `grupo.js` (frontend) + `controlador_grupo.py` (backend)                                                   |
 | **Ambiente**             | Navegador com frontend + backend Flask                                         |
 | **Resposta esperada**    | Rejeição imediata de campos vazios ou inválidos                                           |
 | **Medição da resposta**  | Nenhum grupo é salvo com campos obrigatórios vazios   |
@@ -120,6 +120,13 @@ graph TD
   J --> K["Retorna resposta JSON com sucesso"]
 
 ```
+---
+## Evidência   
+
+![image](https://github.com/user-attachments/assets/3115e6bc-cb2c-4ff4-8d2e-07351d757aec)   
+
+![image](https://github.com/user-attachments/assets/9776fc29-b69b-441d-ab43-228264b229d5)    
+
 ---
 ## Melhorias Futuras
 * Adicionar validações de tamanho mínimo/máximo (ex: nome ≥ 3 caracteres)
